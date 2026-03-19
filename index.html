@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawan's Super Shinchan Surprise! 🍭</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Pura childish aur fun background */
+        body {
+            background-color: #fffae6; /* Halka peela */
+            background-image: linear-gradient(315deg, #fffae6 0%, #a2d2ff 74%); /* Sky blue blend */
+            color: #333;
+            font-family: 'Comic Sans MS', 'Curisve', sans-serif; /* Ekdum bachkana font */
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* Masti bhara card box */
+        .shinchan-card {
+            padding: 30px;
+            background: #fff;
+            border: 8px solid #ff4d4d; /* Red border Shinchan ki shirt jaisi */
+            border-radius: 40px; /* Ekdum round corners */
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1); /* Choti si shadow */
+            max-width: 85%;
+            width: 350px;
+            position: relative;
+        }
+
+        /* Title mein title-Shinchan */
+        h1 {
+            font-size: 2.2rem;
+            color: #ff4d4d;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .title-pic {
+            width: 50px; /* Choti photo title ke liye */
+            height: auto;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Input field ko bhi fun banaya */
+        input {
+            padding: 15px;
+            border-radius: 20px;
+            border: 3px solid #ffcc00; /* Yellow border */
+            background: #fff url('https://i.imgur.com/uFpWq6Y.png') no-repeat right 15px center; /* Chota input icon */
+            background-size: 20px;
+            color: #333;
+            width: 80%;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff4d4d;
+        }
+
+        /* Badi Shinchan photo button ke upar */
+        .big-shinchan {
+            width: 150px; /* Badi photo */
+            height: auto;
+            margin-bottom: -20px; /* Thoda button ke upar overlap */
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Dhamakedar button */
+        button {
+            background: #ffcc00; /* Yellow button */
+            color: #fff;
+            border: 5px solid #ff9900;
+            padding: 15px 30px;
+            border-radius: 50px; /* Ekdum round */
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            box-shadow: 0 5px 0 #ff9900; /* 3D effect */
+            transition: all 0.2s ease;
+            width: 90%;
+        }
+
+        button:hover {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #ff9900;
+        }
+
+        button:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #ff9900;
+        }
+
+        .credit {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="shinchan-card" id="main">
+        <h1>
+            <img src="https://i.imgur.com/vHq4V9H.png" alt="Happy Shinchan" class="title-pic">
+            Sawan's Magic!
+        </h1>
+        <p>Apna Naam likho aur dekho kamaal! 👇</p>
+        <input type="text" id="userName" placeholder="Type your name here...">
+        <br>
+        
+        <img src="https://i.imgur.com/XbWpWwF.png" alt="Big Shinchan" class="big-shinchan">
+        
+        <button onclick="unlock()">UNLOCK FUN! 🎁</button>
+        <div class="credit">Developed with masti by Sawan</div>
+    </div>
+
+    <script>
+        function unlock() {
+            let name = document.getElementById('userName').value;
+            if(name == "") {
+                alert("Oye! Naam toh likho pehle!");
+                return;
+            }
+            // Rang-birange confetti
+            confetti({
+                particleCount: 300,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: ['#ff4d4d', '#ffcc00', '#a2d2ff', '#ffffff']
+            });
+            // Naya Childish Welcome message
+            document.getElementById('main').innerHTML = `
+                <h1 style="font-size:2.8rem;">Waah, ${name}! ✨
+                    <img src="https://i.imgur.com/uFpWq6Y.png" alt="Excited Shinchan" class="title-pic">
+                </h1>
+                <p style="font-size:1.5rem; color:#ff4d4d;">Tum toh bade cool nikle!</p>
+                <img src="https://i.imgur.com/vHq4V9H.png" alt="Dancing Shinchan" style="width:180px; margin:20px 0;">
+                <p style="font-size:1.3rem; font-style:italic;">"Action Kamen, bachao!" - Tumhare liye Shinchan ka dialogue!</p>
+                <div class="credit">Made by Sawan</div>
+            `;
+            // Background change for more fun
+            document.body.style.background = "linear-gradient(135deg, #a2d2ff 0%, #fffae6 100%)";
+        }
+    </script>
+</body>
+</html>
